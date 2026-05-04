@@ -1,0 +1,1 @@
+Server=.\SQLEXPRESS;Database=LibraryDB;TrustServerCertificate=True;
