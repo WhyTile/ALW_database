@@ -35,24 +35,19 @@ namespace OBD7
                 labeluser.Text = "Unknown";
             }
 
-            // --- ЛОГІКА ДЛЯ АДМІНА ТА ГОСТЯ ---
             bool isAdmin = !string.IsNullOrWhiteSpace(_role) && _role.Trim().ToLower() == "admin";
 
             if (isAdmin)
             {
-                // Якщо зайшов Адмін
                 btnAdminStats.Visible = true;
                 btnAdminStats.Enabled = true;
 
-                // Змінюємо назву кнопки профілю на "Усі користувачі"
                 btnDictionaries.Text = "Усі користувачі";
             }
             else
             {
-                // Якщо зайшов Гість
                 btnAdminStats.Visible = false;
 
-                // Повертаємо назву "МІЙ ПРОФІЛЬ" для звичайного користувача
                 btnDictionaries.Text = "МІЙ ПРОФІЛЬ";
             }
         }
