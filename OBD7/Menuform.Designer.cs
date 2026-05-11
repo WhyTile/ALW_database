@@ -38,11 +38,14 @@
             btnReturnBook = new Button();
             btnAdminStats = new Button();
             groupBox1 = new GroupBox();
-            groupBox2 = new GroupBox();
+            btnReadersReport = new Button();
+            btnOpenReport = new Button();
             groupBox3 = new GroupBox();
             btnExit = new Button();
             btnSwitchUser = new Button();
             groupBox4 = new GroupBox();
+            btnBooksReportPdf = new Button();
+            btnReadersReportPdf = new Button();
             boxstatus.SuspendLayout();
             groupBox1.SuspendLayout();
             groupBox3.SuspendLayout();
@@ -55,11 +58,12 @@
             boxstatus.Controls.Add(labeluser);
             boxstatus.Controls.Add(lblStatus);
             boxstatus.Controls.Add(lblUser);
-            boxstatus.Location = new Point(572, 370);
+            boxstatus.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            boxstatus.Location = new Point(12, 37);
             boxstatus.Margin = new Padding(3, 2, 3, 2);
             boxstatus.Name = "boxstatus";
             boxstatus.Padding = new Padding(3, 2, 3, 2);
-            boxstatus.Size = new Size(226, 80);
+            boxstatus.Size = new Size(278, 80);
             boxstatus.TabIndex = 3;
             boxstatus.TabStop = false;
             boxstatus.Text = "Панель статусу";
@@ -69,85 +73,89 @@
             labelrole.AutoSize = true;
             labelrole.Location = new Point(49, 47);
             labelrole.Name = "labelrole";
-            labelrole.Size = new Size(0, 15);
+            labelrole.Size = new Size(0, 21);
             labelrole.TabIndex = 3;
             // 
             // labeluser
             // 
             labeluser.AutoSize = true;
-            labeluser.Location = new Point(86, 23);
+            labeluser.Location = new Point(102, 26);
             labeluser.Name = "labeluser";
-            labeluser.Size = new Size(0, 15);
+            labeluser.Size = new Size(0, 21);
             labeluser.TabIndex = 2;
+            labeluser.Click += labeluser_Click;
             // 
             // lblStatus
             // 
             lblStatus.AutoSize = true;
             lblStatus.Location = new Point(6, 47);
             lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(37, 15);
+            lblStatus.Size = new Size(47, 21);
             lblStatus.TabIndex = 1;
             lblStatus.Text = "Роль:";
-            lblStatus.Click += label1_Click;
             // 
             // lblUser
             // 
             lblUser.AutoSize = true;
-            lblUser.Location = new Point(6, 23);
+            lblUser.Location = new Point(6, 26);
             lblUser.Name = "lblUser";
-            lblUser.Size = new Size(74, 15);
+            lblUser.Size = new Size(96, 21);
             lblUser.TabIndex = 0;
             lblUser.Text = "Користувач:";
             lblUser.Click += lblUser_Click;
             // 
             // btnOpenMain
             // 
-            btnOpenMain.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btnOpenMain.Location = new Point(12, 91);
+            btnOpenMain.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnOpenMain.Location = new Point(12, 121);
             btnOpenMain.Name = "btnOpenMain";
-            btnOpenMain.Size = new Size(233, 43);
+            btnOpenMain.Size = new Size(170, 30);
             btnOpenMain.TabIndex = 4;
-            btnOpenMain.Text = "БІБЛІОТЕКА";
+            btnOpenMain.Text = "Каталог книг";
             btnOpenMain.UseVisualStyleBackColor = true;
             btnOpenMain.Click += btnOpenMain_Click;
             // 
             // btnDictionaries
             // 
-            btnDictionaries.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btnDictionaries.Location = new Point(12, 140);
+            btnDictionaries.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnDictionaries.Location = new Point(12, 157);
             btnDictionaries.Name = "btnDictionaries";
-            btnDictionaries.Size = new Size(233, 43);
+            btnDictionaries.Size = new Size(170, 30);
             btnDictionaries.TabIndex = 5;
-            btnDictionaries.Text = "МІЙ ПРОФІЛЬ";
+            btnDictionaries.Text = "Мій профіль";
             btnDictionaries.UseVisualStyleBackColor = true;
             btnDictionaries.Click += btnDictionaries_Click;
             // 
             // btnReturnBook
             // 
-            btnReturnBook.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btnReturnBook.Location = new Point(251, 91);
+            btnReturnBook.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnReturnBook.Location = new Point(12, 193);
             btnReturnBook.Name = "btnReturnBook";
-            btnReturnBook.Size = new Size(233, 43);
+            btnReturnBook.Size = new Size(170, 30);
             btnReturnBook.TabIndex = 6;
-            btnReturnBook.Text = "ДОВІДНИК";
+            btnReturnBook.Text = "Довідник";
             btnReturnBook.UseVisualStyleBackColor = true;
             btnReturnBook.Click += btnReturnBook_Click;
             // 
             // btnAdminStats
             // 
-            btnAdminStats.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btnAdminStats.Location = new Point(251, 140);
+            btnAdminStats.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnAdminStats.Location = new Point(12, 229);
             btnAdminStats.Name = "btnAdminStats";
-            btnAdminStats.Size = new Size(233, 43);
+            btnAdminStats.Size = new Size(170, 30);
             btnAdminStats.TabIndex = 7;
-            btnAdminStats.Text = "СТАТИСТИКА БАЗИ ДАНИХ";
+            btnAdminStats.Text = "Статистика";
             btnAdminStats.UseVisualStyleBackColor = true;
             btnAdminStats.Click += btnAdminStats_Click;
             // 
             // groupBox1
             // 
             groupBox1.BackColor = SystemColors.ControlLight;
-            groupBox1.Controls.Add(groupBox2);
+            groupBox1.Controls.Add(btnReadersReportPdf);
+            groupBox1.Controls.Add(btnBooksReportPdf);
+            groupBox1.Controls.Add(btnReadersReport);
+            groupBox1.Controls.Add(boxstatus);
+            groupBox1.Controls.Add(btnOpenReport);
             groupBox1.Controls.Add(btnDictionaries);
             groupBox1.Controls.Add(btnAdminStats);
             groupBox1.Controls.Add(btnReturnBook);
@@ -155,21 +163,32 @@
             groupBox1.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 204);
             groupBox1.Location = new Point(12, 12);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(499, 210);
+            groupBox1.Size = new Size(302, 349);
             groupBox1.TabIndex = 9;
             groupBox1.TabStop = false;
             groupBox1.Text = "Інформаційна зона";
             // 
-            // groupBox2
+            // btnReadersReport
             // 
-            groupBox2.BackColor = SystemColors.ControlLight;
-            groupBox2.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            groupBox2.Location = new Point(0, 206);
-            groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(511, 214);
-            groupBox2.TabIndex = 10;
-            groupBox2.TabStop = false;
-            groupBox2.Text = "Інформаційна зона";
+            btnReadersReport.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnReadersReport.Location = new Point(12, 301);
+            btnReadersReport.Name = "btnReadersReport";
+            btnReadersReport.Size = new Size(170, 30);
+            btnReadersReport.TabIndex = 22;
+            btnReadersReport.Text = "ЗВІТ: Читачі";
+            btnReadersReport.UseVisualStyleBackColor = true;
+            btnReadersReport.Click += btnReadersReport_Click;
+            // 
+            // btnOpenReport
+            // 
+            btnOpenReport.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnOpenReport.Location = new Point(12, 265);
+            btnOpenReport.Name = "btnOpenReport";
+            btnOpenReport.Size = new Size(170, 30);
+            btnOpenReport.TabIndex = 21;
+            btnOpenReport.Text = "ЗВІТ: Книги";
+            btnOpenReport.UseVisualStyleBackColor = true;
+            btnOpenReport.Click += btnOpenReport_Click;
             // 
             // groupBox3
             // 
@@ -178,9 +197,9 @@
             groupBox3.Controls.Add(btnSwitchUser);
             groupBox3.Controls.Add(groupBox4);
             groupBox3.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            groupBox3.Location = new Point(12, 320);
+            groupBox3.Location = new Point(12, 367);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(166, 118);
+            groupBox3.Size = new Size(302, 78);
             groupBox3.TabIndex = 10;
             groupBox3.TabStop = false;
             groupBox3.Text = "Системні дії";
@@ -188,7 +207,7 @@
             // btnExit
             // 
             btnExit.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btnExit.Location = new Point(12, 73);
+            btnExit.Location = new Point(154, 38);
             btnExit.Name = "btnExit";
             btnExit.Size = new Size(142, 29);
             btnExit.TabIndex = 12;
@@ -199,7 +218,7 @@
             // btnSwitchUser
             // 
             btnSwitchUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btnSwitchUser.Location = new Point(12, 38);
+            btnSwitchUser.Location = new Point(6, 39);
             btnSwitchUser.Name = "btnSwitchUser";
             btnSwitchUser.Size = new Size(142, 29);
             btnSwitchUser.TabIndex = 11;
@@ -218,13 +237,33 @@
             groupBox4.TabStop = false;
             groupBox4.Text = "Інформаційна зона";
             // 
+            // btnBooksReportPdf
+            // 
+            btnBooksReportPdf.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnBooksReportPdf.Location = new Point(188, 265);
+            btnBooksReportPdf.Name = "btnBooksReportPdf";
+            btnBooksReportPdf.Size = new Size(51, 30);
+            btnBooksReportPdf.TabIndex = 23;
+            btnBooksReportPdf.Text = "PDF";
+            btnBooksReportPdf.UseVisualStyleBackColor = true;
+            btnBooksReportPdf.Click += btnBooksReportPdf_Click;
+            // 
+            // btnReadersReportPdf
+            // 
+            btnReadersReportPdf.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnReadersReportPdf.Location = new Point(188, 301);
+            btnReadersReportPdf.Name = "btnReadersReportPdf";
+            btnReadersReportPdf.Size = new Size(51, 30);
+            btnReadersReportPdf.TabIndex = 24;
+            btnReadersReportPdf.Text = "PDF";
+            btnReadersReportPdf.UseVisualStyleBackColor = true;
+            // 
             // Menuform
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(757, 447);
             Controls.Add(groupBox3);
-            Controls.Add(boxstatus);
             Controls.Add(groupBox1);
             Name = "Menuform";
             Text = "АРМ БІБЛІОТЕКАРЯ: СИСТЕМА КЕРУВАННЯ";
@@ -246,12 +285,15 @@
         private Button btnReturnBook;
         private Button btnAdminStats;
         private GroupBox groupBox1;
-        private GroupBox groupBox2;
         private GroupBox groupBox3;
         private GroupBox groupBox4;
         private Button btnExit;
         private Button btnSwitchUser;
         private Label labeluser;
         private Label labelrole;
+        private Button btnOpenReport;
+        private Button btnReadersReport;
+        private Button btnBooksReportPdf;
+        private Button btnReadersReportPdf;
     }
 }

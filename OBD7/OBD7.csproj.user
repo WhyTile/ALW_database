@@ -16,6 +16,9 @@
     <Compile Update="Menuform.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="ReportsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="ReturnBookForm.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -108,6 +108,7 @@
             Автори.TabIndex = 0;
             Автори.Text = "Автори";
             Автори.UseVisualStyleBackColor = true;
+            Автори.Click += Автори_Click;
             // 
             // groupBox1
             // 
@@ -128,7 +129,7 @@
             groupBox1.Margin = new Padding(3, 2, 3, 2);
             groupBox1.Name = "groupBox1";
             groupBox1.Padding = new Padding(3, 2, 3, 2);
-            groupBox1.Size = new Size(792, 88);
+            groupBox1.Size = new Size(786, 102);
             groupBox1.TabIndex = 2;
             groupBox1.TabStop = false;
             groupBox1.Text = "Керування ";
@@ -257,7 +258,7 @@
             dataGridView1.Location = new Point(0, 0);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(792, 426);
+            dataGridView1.Size = new Size(786, 426);
             dataGridView1.TabIndex = 0;
             // 
             // Видавництва
@@ -550,7 +551,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 557);
+            ClientSize = new Size(803, 554);
             Controls.Add(tabControl1);
             Name = "ReturnBookForm";
             Text = "Довідник";

@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            проф = new TabPage();
+            TabPage проф;
             boxbooks = new GroupBox();
             button2 = new Button();
             btnConfirmReturn = new Button();
@@ -41,6 +41,7 @@
             txtDirID = new TextBox();
             dataGridView1 = new DataGridView();
             tabControlDictionaries = new TabControl();
+            проф = new TabPage();
             проф.SuspendLayout();
             boxbooks.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -56,7 +57,7 @@
             проф.Padding = new Padding(3);
             проф.Size = new Size(801, 584);
             проф.TabIndex = 0;
-            проф.Text = "Я";
+            проф.Text = "Простір";
             проф.UseVisualStyleBackColor = true;
             проф.Click += проф_Click;
             // 
@@ -75,16 +76,17 @@
             boxbooks.Margin = new Padding(3, 2, 3, 2);
             boxbooks.Name = "boxbooks";
             boxbooks.Padding = new Padding(3, 2, 3, 2);
-            boxbooks.Size = new Size(792, 154);
+            boxbooks.Size = new Size(795, 154);
             boxbooks.TabIndex = 2;
             boxbooks.TabStop = false;
             boxbooks.Text = "Керування Профілем";
+            boxbooks.Enter += boxbooks_Enter;
             // 
             // button2
             // 
             button2.Location = new Point(159, 65);
             button2.Name = "button2";
-            button2.Size = new Size(75, 39);
+            button2.Size = new Size(102, 39);
             button2.TabIndex = 14;
             button2.Text = "Оновити список";
             button2.UseVisualStyleBackColor = true;
@@ -94,7 +96,7 @@
             // 
             btnConfirmReturn.Location = new Point(8, 65);
             btnConfirmReturn.Name = "btnConfirmReturn";
-            btnConfirmReturn.Size = new Size(87, 39);
+            btnConfirmReturn.Size = new Size(122, 39);
             btnConfirmReturn.TabIndex = 13;
             btnConfirmReturn.Text = "Підтвердити повернення";
             btnConfirmReturn.UseVisualStyleBackColor = true;
@@ -104,7 +106,7 @@
             // 
             textBoxReturn.Location = new Point(8, 36);
             textBoxReturn.Name = "textBoxReturn";
-            textBoxReturn.Size = new Size(226, 23);
+            textBoxReturn.Size = new Size(253, 23);
             textBoxReturn.TabIndex = 12;
             // 
             // label1
@@ -129,10 +131,10 @@
             // 
             // btnSearchDir
             // 
-            btnSearchDir.Location = new Point(419, 70);
+            btnSearchDir.Location = new Point(267, 65);
             btnSearchDir.Margin = new Padding(3, 2, 3, 2);
             btnSearchDir.Name = "btnSearchDir";
-            btnSearchDir.Size = new Size(82, 22);
+            btnSearchDir.Size = new Size(82, 39);
             btnSearchDir.TabIndex = 9;
             btnSearchDir.Text = "Пошук";
             btnSearchDir.UseVisualStyleBackColor = true;
@@ -141,7 +143,7 @@
             // labelID
             // 
             labelID.AutoSize = true;
-            labelID.Location = new Point(419, 18);
+            labelID.Location = new Point(267, 18);
             labelID.Name = "labelID";
             labelID.Size = new Size(163, 15);
             labelID.TabIndex = 8;
@@ -150,10 +152,10 @@
             // 
             // btnDeleteDir
             // 
-            btnDeleteDir.Location = new Point(507, 70);
+            btnDeleteDir.Location = new Point(355, 65);
             btnDeleteDir.Margin = new Padding(3, 2, 3, 2);
             btnDeleteDir.Name = "btnDeleteDir";
-            btnDeleteDir.Size = new Size(82, 22);
+            btnDeleteDir.Size = new Size(82, 39);
             btnDeleteDir.TabIndex = 6;
             btnDeleteDir.Text = "Видалити";
             btnDeleteDir.UseVisualStyleBackColor = true;
@@ -161,7 +163,7 @@
             // 
             // txtDirID
             // 
-            txtDirID.Location = new Point(419, 36);
+            txtDirID.Location = new Point(267, 36);
             txtDirID.Margin = new Padding(3, 2, 3, 2);
             txtDirID.Name = "txtDirID";
             txtDirID.Size = new Size(170, 23);
@@ -173,7 +175,7 @@
             dataGridView1.Location = new Point(0, 0);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(792, 426);
+            dataGridView1.Size = new Size(795, 426);
             dataGridView1.TabIndex = 0;
             // 
             // tabControlDictionaries
@@ -189,10 +191,10 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 607);
+            ClientSize = new Size(804, 629);
             Controls.Add(tabControlDictionaries);
             Name = "DictionariesForm";
-            Text = "ПРОФІЛЬ";
+            Text = "ДАНІ";
             Load += DictionariesForm_Load;
             проф.ResumeLayout(false);
             boxbooks.ResumeLayout(false);
@@ -204,7 +206,6 @@
 
         #endregion
 
-        private TabPage проф;
         private GroupBox boxbooks;
         private Button btnBackToMenu1;
         private Button btnSearchDir;

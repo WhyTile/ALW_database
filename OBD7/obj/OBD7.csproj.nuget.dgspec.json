@@ -52,6 +52,10 @@
           "framework": "net10.0-windows7.0",
           "targetAlias": "net10.0-windows",
           "dependencies": {
+            "FastReport.Net.Demo": {
+              "target": "Package",
+              "version": "[2026.2.1, )"
+            },
             "Microsoft.Data.SqlClient": {
               "target": "Package",
               "version": "[7.0.0, )"
