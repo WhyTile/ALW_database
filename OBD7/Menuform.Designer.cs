@@ -38,14 +38,14 @@
             btnReturnBook = new Button();
             btnAdminStats = new Button();
             groupBox1 = new GroupBox();
+            btnReadersReportPdf = new Button();
+            btnBooksReportPdf = new Button();
             btnReadersReport = new Button();
             btnOpenReport = new Button();
             groupBox3 = new GroupBox();
             btnExit = new Button();
             btnSwitchUser = new Button();
             groupBox4 = new GroupBox();
-            btnBooksReportPdf = new Button();
-            btnReadersReportPdf = new Button();
             boxstatus.SuspendLayout();
             groupBox1.SuspendLayout();
             groupBox3.SuspendLayout();
@@ -168,6 +168,28 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Інформаційна зона";
             // 
+            // btnReadersReportPdf
+            // 
+            btnReadersReportPdf.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnReadersReportPdf.Location = new Point(188, 301);
+            btnReadersReportPdf.Name = "btnReadersReportPdf";
+            btnReadersReportPdf.Size = new Size(51, 30);
+            btnReadersReportPdf.TabIndex = 24;
+            btnReadersReportPdf.Text = "PDF";
+            btnReadersReportPdf.UseVisualStyleBackColor = true;
+            btnReadersReportPdf.Click += btnReadersReportPdf_Click;
+            // 
+            // btnBooksReportPdf
+            // 
+            btnBooksReportPdf.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            btnBooksReportPdf.Location = new Point(188, 265);
+            btnBooksReportPdf.Name = "btnBooksReportPdf";
+            btnBooksReportPdf.Size = new Size(51, 30);
+            btnBooksReportPdf.TabIndex = 23;
+            btnBooksReportPdf.Text = "PDF";
+            btnBooksReportPdf.UseVisualStyleBackColor = true;
+            btnBooksReportPdf.Click += btnBooksReportPdf_Click;
+            // 
             // btnReadersReport
             // 
             btnReadersReport.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
@@ -236,27 +258,6 @@
             groupBox4.TabIndex = 10;
             groupBox4.TabStop = false;
             groupBox4.Text = "Інформаційна зона";
-            // 
-            // btnBooksReportPdf
-            // 
-            btnBooksReportPdf.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btnBooksReportPdf.Location = new Point(188, 265);
-            btnBooksReportPdf.Name = "btnBooksReportPdf";
-            btnBooksReportPdf.Size = new Size(51, 30);
-            btnBooksReportPdf.TabIndex = 23;
-            btnBooksReportPdf.Text = "PDF";
-            btnBooksReportPdf.UseVisualStyleBackColor = true;
-            btnBooksReportPdf.Click += btnBooksReportPdf_Click;
-            // 
-            // btnReadersReportPdf
-            // 
-            btnReadersReportPdf.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            btnReadersReportPdf.Location = new Point(188, 301);
-            btnReadersReportPdf.Name = "btnReadersReportPdf";
-            btnReadersReportPdf.Size = new Size(51, 30);
-            btnReadersReportPdf.TabIndex = 24;
-            btnReadersReportPdf.Text = "PDF";
-            btnReadersReportPdf.UseVisualStyleBackColor = true;
             // 
             // Menuform
             // 

@@ -251,8 +251,11 @@ namespace OBD7
                 {
                     using var conn = new SqlConnection(_connString);
                     conn.Open();
-                    var cmd = new SqlCommand("UPDATE Видачі SET Статус=N'Повернено', [Дата Повернення]=GETDATE() WHERE ВидачаID=@id", conn);
-                    cmd.Parameters.AddWithValue("@id", id);
+
+                    var cmd = new SqlCommand("Оформити_Повернення", conn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@p_ВидачаID", id);
+
                     cmd.ExecuteNonQuery();
                     dlg.DialogResult = DialogResult.OK;
                     LoadDebtors();

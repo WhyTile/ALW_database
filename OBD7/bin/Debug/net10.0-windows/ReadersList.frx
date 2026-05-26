@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Created="05/04/2026 15:49:39" ReportInfo.Modified="05/10/2026 14:16:45" ReportInfo.CreatorVersion="2026.2.0.0">
+  <Dictionary>
+    <TableDataSource Name="ReadersTable" ReferenceName="ReadersTable" DataType="System.Int32" Enabled="true">
+      <Column Name="ПІБ" DataType="System.String"/>
+      <Column Name="Адреса" DataType="System.String"/>
+      <Column Name="Телефон" DataType="System.String"/>
+      <Column Name="Email" DataType="System.String"/>
+      <Column Name="Дата Реєстрації" DataType="System.DateTime"/>
+    </TableDataSource>
+  </Dictionary>
+  <ReportPage Name="Page1" Watermark.Font="Arial, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="56.7">
+      <TextObject Name="Text1" Left="151.2" Top="9.45" Width="378" Height="18.9" Text="Звіт на тему: Автоматизоване робоче місце бібліотекаря" Font="Arial, 10pt"/>
+      <TextObject Name="Text4" Left="311.85" Top="28.35" Width="56.7" Height="18.9" Border.Lines="Bottom" Text="Читачі" Font="Arial, 10pt"/>
+    </ReportTitleBand>
+    <PageHeaderBand Name="PageHeader1" Top="60.7" Width="718.2" Height="18.9">
+      <TextObject Name="Text5" Left="37.8" Width="75.6" Height="18.9" Border.Lines="All" Fill.Color="LightGray" Text="ПІБ" Font="Arial, 10pt"/>
+      <TextObject Name="Text6" Left="151.2" Width="75.6" Height="18.9" Border.Lines="All" Fill.Color="LightGray" Text="Телефон" Font="Arial, 10pt"/>
+      <TextObject Name="Text7" Left="311.85" Width="75.6" Height="18.9" Border.Lines="All" Fill.Color="LightGray" Text="Email" Font="Arial, 10pt"/>
+      <TextObject Name="Text8" Left="453.6" Width="113.4" Height="18.9" Border.Lines="All" Fill.Color="LightGray" Text="Дата реєстрації" Font="Arial, 10pt"/>
+    </PageHeaderBand>
+    <DataBand Name="Data1" Top="83.6" Width="718.2" Height="18.9" DataSource="ReadersTable">
+      <TextObject Name="Text9" Left="37.8" Width="113.4" Height="18.9" Border.Lines="All" Fill.Color="WhiteSmoke" Text="[ReadersTable.ПІБ]" Font="Arial, 10pt"/>
+      <TextObject Name="Text10" Left="151.2" Width="160.65" Height="18.9" Border.Lines="All" Fill.Color="WhiteSmoke" Text="[ReadersTable.Телефон]" Font="Arial, 10pt"/>
+      <TextObject Name="Text11" Left="311.85" Width="141.75" Height="18.9" Border.Lines="All" Fill.Color="WhiteSmoke" Text="[ReadersTable.Email]" Font="Arial, 10pt"/>
+      <TextObject Name="Text12" Left="453.6" Width="226.8" Height="18.9" Border.Lines="All" Fill.Color="WhiteSmoke" Text="[ReadersTable.Дата Реєстрації]" Font="Arial, 10pt"/>
+    </DataBand>
+    <PageFooterBand Name="PageFooter1" Top="106.5" Width="718.2" Height="18.9">
+      <TextObject Name="Text3" Left="255.15" Width="226.8" Height="18.9" Border.Lines="Bottom" Text="Звіт підготував: Київський Є. Ю." Font="Arial, 10pt"/>
+      <TextObject Name="Text13" Left="633.15" Width="85.05" Height="18.9" Border.Lines="Bottom" Text="[Date]" Format="Date" Format.Format="d" Font="Arial, 10pt"/>
+      <TextObject Name="Text14" Width="94.5" Height="18.9" Border.Lines="Bottom" Text="Стор. [Page#] з [TotalPages#]" Font="Arial, 10pt"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>

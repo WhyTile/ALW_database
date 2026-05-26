@@ -376,9 +376,9 @@ namespace OBD7
                             int onHand = Convert.ToInt32(reader["OnHand"]);
 
                             MessageBox.Show(
-                                $"Статистика бібліотеки:\\n\\n" +
-                                $"Всього книг: {total}\\n" +
-                                $"Книг зараз у читачів: {onHand}\\n" +
+                                $"Статистика бібліотеки:\n\n" +
+                                $"Всього книг: {total}\n" +
+                                $"Книг зараз у читачів: {onHand}\n" +
                                 $"Доступно на полицях: {total - onHand}",
                                 "Звіт",
                                 MessageBoxButtons.OK,

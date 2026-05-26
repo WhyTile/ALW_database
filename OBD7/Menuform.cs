@@ -3,7 +3,7 @@ using System.Data;
 using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
 using System.IO;
-using FastReport.Export.Pdf; // Обов'язково для експорту в PDF
+using FastReport.Export.Pdf;
 
 namespace OBD7
 {
@@ -12,7 +12,6 @@ namespace OBD7
         private readonly string _connectionString = string.Empty;
         private readonly string _role = string.Empty;
 
-        // Зберігаємо твої робочі SQL-запити у змінні, щоб не дублювати код
         private readonly string sqlBooks = @"
             SELECT 
                 k.Назва AS [Книга], 
@@ -52,7 +51,6 @@ namespace OBD7
         {
             UITheme.Apply(this);
 
-            // Стилізація
             UITheme.ApplyButtonKind(btnOpenMain, ButtonKind.Primary);
             UITheme.ApplyButtonKind(btnDictionaries, ButtonKind.Primary);
             UITheme.ApplyButtonKind(btnReturnBook, ButtonKind.Primary);
@@ -60,7 +58,6 @@ namespace OBD7
             UITheme.ApplyButtonKind(btnOpenReport, ButtonKind.Secondary);
             UITheme.ApplyButtonKind(btnReadersReport, ButtonKind.Secondary);
 
-            // Стилізація кнопок PDF (червоні)
             if (btnBooksReportPdf != null) UITheme.ApplyButtonKind(btnBooksReportPdf, ButtonKind.Danger);
             if (btnReadersReportPdf != null) UITheme.ApplyButtonKind(btnReadersReportPdf, ButtonKind.Danger);
 
@@ -91,7 +88,6 @@ namespace OBD7
             btnDictionaries.Text = isAdmin ? "Усі користувачі" : "МІЙ ПРОФІЛЬ";
         }
 
-        // --- УНІВЕРСАЛЬНИЙ МЕТОД ДЛЯ ПОКАЗУ АБО ЗБЕРЕЖЕННЯ В PDF ---
         private void ProcessReport(string sql, string tableName, string reportFile, bool exportToPdf, string pdfFileName = "")
         {
             try
@@ -110,14 +106,12 @@ namespace OBD7
                             report.Load(reportFile);
                             report.RegisterData(dt, tableName);
 
-                            // Гарантовано активуємо таблицю для звіту
                             report.GetDataSource(tableName).Enabled = true;
 
                             if (report.Prepare())
                             {
                                 if (exportToPdf)
                                 {
-                                    // Логіка збереження у PDF
                                     using (SaveFileDialog saveDialog = new SaveFileDialog())
                                     {
                                         saveDialog.Filter = "PDF файл (*.pdf)|*.pdf";
@@ -132,7 +126,6 @@ namespace OBD7
                                 }
                                 else
                                 {
-                                    // Логіка звичайного показу
                                     report.Show();
                                 }
                             }
@@ -150,7 +143,6 @@ namespace OBD7
             }
         }
 
-        // --- ЗВИЧАЙНІ ЗВІТИ (Перегляд) ---
         private void btnOpenReport_Click(object sender, EventArgs e)
         {
             ProcessReport(sqlBooks, "BooksTable", "BooksReport.frx", false);
@@ -161,7 +153,6 @@ namespace OBD7
             ProcessReport(sqlReaders, "ReadersTable", "ReadersList.frx", false);
         }
 
-        // --- PDF ЗВІТИ (Експорт) ---
         private void btnBooksReportPdf_Click(object sender, EventArgs e)
         {
             ProcessReport(sqlBooks, "BooksTable", "BooksReport.frx", true, "Звіт_Книги.pdf");
@@ -172,7 +163,6 @@ namespace OBD7
             ProcessReport(sqlReaders, "ReadersTable", "ReadersList.frx", true, "Список_Читачів.pdf");
         }
 
-        // --- НАВІГАЦІЯ ТА СИСТЕМНІ КНОПКИ ---
         private void btnOpenMain_Click(object sender, EventArgs e)
         {
             MainForm main = new MainForm(_role, _connectionString);
@@ -201,7 +191,6 @@ namespace OBD7
 
         private void btnExit_Click(object sender, EventArgs e) => Application.Exit();
 
-        // --- ЗАГЛУШКИ (для Дизайнера) ---
         private void label1_Click(object sender, EventArgs e) { }
         private void lblUser_Click(object sender, EventArgs e) { }
         private void labeluser_Click(object sender, EventArgs e) { }

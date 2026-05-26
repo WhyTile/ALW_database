@@ -211,9 +211,9 @@ namespace OBD7
                     string sql;
 
                     if (newStatus == "Повернено")
-                        sql = "UPDATE Видачі SET Статус = N'Повернено', [Дата Повернення] = ISNULL([Дата Повернення], GETDATE()) WHERE ВидачаID = @id";
+                        sql = "UPDATE Видачі SET Статус = N'Повернено', [Дата Повернення] = GETDATE() WHERE ВидачаID = @id";
                     else
-                        sql = "UPDATE Видачі SET Статус = N'Видано', [Дата Повернення] = NULL WHERE ВидачаID = @id";
+                        sql = "UPDATE Видачі SET Статус = N'Видано', [Дата Видачі] = GETDATE(), [Дата Повернення] = NULL WHERE ВидачаID = @id";
 
                     var cmd = new SqlCommand(sql, conn);
                     cmd.Parameters.AddWithValue("@id", issueId);
@@ -271,7 +271,6 @@ namespace OBD7
             int issueId = -1;
             string bookInput = textBoxReturn.Text.Trim();
 
-            // ЗАЛІЗОБЕТОННИЙ СПОСІБ ОТРИМАТИ ВИДІЛЕНИЙ РЯДОК
             int rowIndex = -1;
             if (dataGridView1.SelectedRows.Count > 0)
                 rowIndex = dataGridView1.SelectedRows[0].Index;
@@ -282,24 +281,20 @@ namespace OBD7
             {
                 var row = dataGridView1.Rows[rowIndex];
 
-                // Використовуємо ІНДЕКСИ: 0 - це ВидачаID, 6 - це Статус
                 string status = row.Cells[6].Value?.ToString() ?? "";
 
-                // Захист від повторного повернення
                 if (status == "Повернено" && string.IsNullOrEmpty(bookInput))
                 {
                     MessageBox.Show("Ця книга вже має статус 'Повернено'!", "Увага", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
 
-                // Отримуємо ID
                 if (row.Cells[0].Value != null && row.Cells[0].Value != DBNull.Value)
                 {
                     issueId = Convert.ToInt32(row.Cells[0].Value);
                 }
             }
 
-            // Якщо нічого не виділено і текст порожній
             if (issueId == -1 && string.IsNullOrEmpty(bookInput))
             {
                 MessageBox.Show("Виберіть рядок у таблиці (клікніть на книгу) або введіть назву.", "Увага", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -312,7 +307,6 @@ namespace OBD7
                 {
                     conn.Open();
 
-                    // Резервний пошук по тексту
                     if (issueId == -1)
                     {
                         string findSql = "SELECT TOP 1 v.ВидачаID FROM Видачі v JOIN Книги k ON v.КнигаID = k.КнигаID " +
@@ -352,7 +346,6 @@ namespace OBD7
             int issueId = -1;
             string keyword = txtDirID.Text.Trim();
 
-            // ЗАЛІЗОБЕТОННИЙ СПОСІБ ОТРИМАТИ ВИДІЛЕНИЙ РЯДОК
             int rowIndex = -1;
             if (dataGridView1.SelectedRows.Count > 0)
                 rowIndex = dataGridView1.SelectedRows[0].Index;
@@ -362,7 +355,6 @@ namespace OBD7
             if (rowIndex != -1)
             {
                 var row = dataGridView1.Rows[rowIndex];
-                // 0 - це ВидачаID
                 if (row.Cells[0].Value != null && row.Cells[0].Value != DBNull.Value)
                 {
                     issueId = Convert.ToInt32(row.Cells[0].Value);
